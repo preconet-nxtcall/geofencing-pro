@@ -13,8 +13,10 @@ import {
   ChevronLeft, 
   ChevronRight,
   MapPin,
-  X
+  X,
+  LogOut
 } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -28,6 +30,7 @@ const navItems = [
 
 export default function Sidebar({ isMobileOpen, closeMobile }: { isMobileOpen?: boolean; closeMobile?: () => void }) {
   const pathname = usePathname();
+  const { logout } = useAuth();
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
@@ -128,21 +131,31 @@ export default function Sidebar({ isMobileOpen, closeMobile }: { isMobileOpen?: 
         </button>
       )}
 
-      {/* User Profiles */}
+      {/* User Profile & Logout */}
       <div className="p-4 mt-auto border-t border-border">
         <div className={cn(
           "flex items-center gap-3",
           isCollapsed && "justify-center"
         )}>
           <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
-            <span className="text-sm font-semibold text-accent">JD</span>
+            <span className="text-sm font-semibold text-accent">MH</span>
           </div>
           {!isCollapsed && (
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-foreground truncate">John Doe</p>
-              <p className="text-xs text-foreground/50 truncate">john@geofencing.pro</p>
+              <p className="text-sm font-semibold text-foreground truncate">Mannan Hossain</p>
+              <p className="text-xs text-foreground/50 truncate">nxtcall.app@gmail.com</p>
             </div>
           )}
+          <button
+            onClick={logout}
+            title="Logout"
+            className={cn(
+              "p-2 rounded-lg text-foreground/40 hover:text-red-400 hover:bg-red-500/10 transition-all",
+              isCollapsed && "mt-2"
+            )}
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
         </div>
       </div>
       </div>

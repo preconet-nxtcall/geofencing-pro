@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import Header from "@/components/Header";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 import { WalletProvider } from "@/context/WalletContext";
 
@@ -13,7 +14,26 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { isAuthenticated, isLoading } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Auth guard
+  React.useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      router.push("/login");
+    }
+  }, [isAuthenticated, isLoading, router]);
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) return null;
   
   // Logic to determine title based on pathname
   const getPageTitle = (path: string) => {
@@ -22,7 +42,7 @@ export default function DashboardLayout({
     if (path.includes("/audiences")) return { title: "Audiences", subtitle: "Segment and target your ideal customers" };
     if (path.includes("/lead-forms")) return { title: "Lead Forms", subtitle: "Collect and manage customer inquiries" };
     if (path.includes("/billing")) return { title: "Billing", subtitle: "Manage your payments and wallet" };
-    return { title: "Dashboard Overview", subtitle: "Welcome back, John!" };
+    return { title: "Dashboard Overview", subtitle: "Welcome back, Mannan!" };
   };
 
   const { title, subtitle } = getPageTitle(pathname);
